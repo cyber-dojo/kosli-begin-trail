@@ -55,6 +55,13 @@ runs:
         set_flags=()
         while IFS= read -r tag; do
           [ -n "${tag}" ] && set_flags+=(--set "${tag}")
+          # Every trail of a build Flow deploys on success, so every trail
+          # is a release. These two tags make Kosli list each trail's SBOM
+          # vulnerabilities as a release; deriving them from kind=build
+          # means no build Flow can be without them.
+          if [ "${tag}" == 'kind=build' ]; then
+            set_flags+=(--set ships-releases=true --set 'release-trails=*')
+          fi
         done <<< "${FLOW_TAGS}"
         if [ "${#set_flags[@]}" -gt 0 ]; then
           kosli tag flow "${KOSLI_FLOW}" "${set_flags[@]}"

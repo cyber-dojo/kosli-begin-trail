@@ -33,3 +33,7 @@ jobs:
 `flow_tags` is optional: one `key=value` per line, each applied to the Flow with
 `kosli tag flow --set`. Tagging a build Flow with its target environment
 (e.g. `env=aws-beta`) lets environment policies scope by `flow.tags.env`.
+
+A `kind=build` tag also sets `ships-releases=true` and `release-trails=*`.
+Every trail of a build Flow deploys on success, so every trail is a release,
+and these two tags make Kosli list each trail's SBOM vulnerabilities as one.
